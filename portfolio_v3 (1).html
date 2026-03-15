@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Yadav | Supply Chain & Logistics Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4F1;--surface:#FFFFFF;--grey-100:#F0EEE9;--grey-400:#A8A39A;--grey-600:#6B6560;--grey-800:#3A3632;--ink:#1C1916;--accent:#1A6B4A;--accent-light:#E8F4EF;--accent-mid:#2E9068;--accent-glow:rgba(26,107,74,0.12);--border:#E0DDD6}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+
+/* ═══ EDIT TOOLBAR ═══ */
+#edit-toolbar{position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#edit-toggle{background:var(--ink);color:#fff;border:none;cursor:pointer;padding:13px 22px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;box-shadow:0 8px 32px rgba(0,0,0,0.25);display:flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.15s}
+#edit-toggle:hover{background:#2a2a2a;transform:translateY(-2px)}
+#edit-toggle.active{background:var(--accent)}
+#edit-hint{background:rgba(0,0,0,0.8);color:#fff;font-size:0.75rem;padding:8px 14px;border-radius:8px;backdrop-filter:blur(8px);display:none;white-space:nowrap;text-align:right;line-height:1.5}
+body.edit-on #edit-hint{display:block}
+
+/* editable highlight */
+body.edit-on [data-edit]{outline:2px dashed rgba(26,107,74,0.45);outline-offset:3px;cursor:pointer;border-radius:3px;transition:outline 0.15s,background 0.15s}
+body.edit-on [data-edit]:hover{outline-color:var(--accent);background:rgba(26,107,74,0.06)}
+
+/* ═══ EDIT MODAL ═══ */
+#edit-overlay{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+#edit-overlay.open{display:flex}
+#edit-modal{background:var(--surface);border-radius:16px;padding:2rem;width:min(580px,92vw);box-shadow:0 24px 80px rgba(0,0,0,0.28);animation:mIn .2s ease;max-height:90vh;overflow-y:auto}
+@keyframes mIn{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+#edit-modal h3{font-family:'DM Serif Display',serif;font-size:1.25rem;margin-bottom:1.2rem;color:var(--ink)}
+.m-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--grey-600);display:block;margin-bottom:5px;margin-top:1rem}
+.m-label:first-of-type{margin-top:0}
+.m-input,.m-textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color .2s}
+.m-textarea{resize:vertical;min-height:90px}
+.m-input:focus,.m-textarea:focus{border-color:var(--accent)}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.m-actions{display:flex;gap:.75rem;margin-top:1.4rem;justify-content:flex-end;flex-wrap:wrap}
+.m-save{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:background .2s}
+.m-save:hover{background:var(--accent-mid)}
+.m-cancel{background:transparent;color:var(--grey-600);border:1.5px solid var(--border);padding:10px 18px;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer}
+.m-cancel:hover{border-color:var(--ink);color:var(--ink)}
+.m-tip{font-size:0.73rem;color:var(--grey-400);margin-top:.6rem}
+
+/* cert modal extra */
+.cert-img-preview{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-top:.5rem;display:none;border:1px solid var(--border)}
+.cert-upload-zone{border:2px dashed var(--border);border-radius:8px;padding:1.4rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;margin-top:.5rem}
+.cert-upload-zone:hover{border-color:var(--accent);background:var(--accent-light)}
+.cert-upload-zone p{font-size:0.82rem;color:var(--grey-400);font-weight:500}
+.cert-upload-zone span{font-size:1.5rem}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,244,241,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-600);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .25s}
+.nav-links a:hover{color:var(--accent)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:8px 18px;border-radius:4px}.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);transition:.3s}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;padding:64px 5% 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;position:relative;overflow:hidden}
+.hero-bg-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.5;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);color:var(--accent);border:1px solid rgba(26,107,74,.2);padding:6px 14px;border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;animation:fU .6s ease both}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin-bottom:.5rem;animation:fU .6s ease .1s both}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-title{font-size:1rem;font-weight:500;color:var(--grey-600);letter-spacing:.02em;margin-bottom:1.4rem;animation:fU .6s ease .2s both}
+.hero-tagline{font-size:1.05rem;color:var(--grey-800);max-width:420px;line-height:1.7;border-left:3px solid var(--accent);padding-left:16px;margin-bottom:2.4rem;animation:fU .6s ease .3s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fU .6s ease .4s both}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:13px 28px;border-radius:5px;font-size:.88rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s;box-shadow:0 4px 16px var(--accent-glow)}
+.btn-primary:hover{background:var(--accent-mid);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:13px 28px;border-radius:5px;font-size:.88rem;font-weight:600;text-decoration:none;border:1.5px solid var(--border);cursor:pointer;transition:border-color .2s,color .2s,transform .15s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);animation:fU .6s ease .5s both;flex-wrap:wrap}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.stat-label{font-size:.75rem;color:var(--grey-600);font-weight:500;letter-spacing:.04em;margin-top:3px}
+.hero-visual{position:relative;z-index:1;animation:fU .8s ease .3s both;display:flex;flex-direction:column;gap:1rem}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.hero-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.hc-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);font-weight:600;margin-bottom:.5rem}
+.hc-value{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--accent);letter-spacing:-.02em}
+.hc-sub{font-size:.8rem;color:var(--grey-600);margin-top:2px}
+.hc-bar-wrap{margin-top:.8rem}.hc-bar-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--grey-600);margin-bottom:5px}
+.hc-bar{height:6px;background:var(--grey-100);border-radius:10px;overflow:hidden}
+.hc-bar-fill{height:100%;background:var(--accent);border-radius:10px;transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+.hero-card-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@keyframes fU{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:90px 5%}
+.section-label{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:.7rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.02em;color:var(--ink);margin-bottom:1rem}
+.section-desc{font-size:1rem;color:var(--grey-600);max-width:560px;line-height:1.75}
+.section-head{margin-bottom:3.5rem}
+
+/* ═══ ABOUT ═══ */
+#about{background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.about-photo-wrap{position:relative}
+.about-photo{width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--grey-100);position:relative;display:flex;align-items:center;justify-content:center}
+.about-photo img.profile-img{width:100%;height:100%;object-fit:cover;display:block}
+#photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;background:linear-gradient(135deg,var(--grey-100) 0%,var(--accent-light) 100%);padding:2rem;text-align:center}
+#photo-placeholder .ph-icon{font-size:4rem;opacity:.3}
+#photo-placeholder .ph-text{font-size:.82rem;color:var(--grey-400);font-weight:500}
+#photo-placeholder .ph-hint{font-size:.72rem;color:var(--accent);font-weight:600;display:none}
+body.edit-on #photo-placeholder .ph-hint{display:block}
+
+/* photo upload overlay button — always in DOM, hidden until edit mode */
+#photo-upload-overlay{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;padding-bottom:14px;z-index:5;background:linear-gradient(transparent 50%,rgba(0,0,0,.4))}
+body.edit-on #photo-upload-overlay{display:flex}
+#photo-upload-btn{background:rgba(255,255,255,.95);color:var(--accent);border:none;border-radius:8px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:background .2s,transform .15s}
+#photo-upload-btn:hover{background:#fff;transform:translateY(-2px)}
+#photo-file-input{display:none}
+
+.about-accent-card{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--accent);color:#fff;padding:1.2rem 1.5rem;border-radius:10px;text-align:center;box-shadow:0 8px 24px var(--accent-glow)}
+.aac-num{font-family:'DM Serif Display',serif;font-size:2.2rem;line-height:1}
+.aac-label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.about-text p{color:var(--grey-600);line-height:1.8;margin-bottom:1.2rem}
+.about-text p strong{color:var(--ink)}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.pillar{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;border-left:3px solid var(--accent);transition:transform .2s,box-shadow .2s}
+.pillar:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.pillar-icon{font-size:1.4rem;margin-bottom:6px}
+.pillar-title{font-size:.82rem;font-weight:700;color:var(--ink)}
+.pillar-sub{font-size:.75rem;color:var(--grey-400);margin-top:2px}
+
+/* ═══ SKILLS ═══ */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:3rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.4rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.08);border-color:var(--accent)}
+.skill-icon{font-size:1.8rem;margin-bottom:.7rem}
+.skill-name{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.6rem}
+.skill-level{height:4px;background:var(--grey-100);border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;background:var(--accent);border-radius:10px;transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+.tools-section{margin-top:2rem}
+.tools-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--grey-400);font-weight:600;margin-bottom:1rem}
+.tools-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+.tool-pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:100px;font-size:.82rem;font-weight:600;color:var(--grey-800);transition:border-color .2s,color .2s,transform .15s}
+.tool-pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.tool-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* ═══ EXPERIENCE ═══ */
+#experience{background:var(--surface)}
+.exp-grid{display:flex;flex-direction:column;gap:2rem}
+.exp-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s}
+.exp-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.12)}
+.exp-banner{position:relative;height:140px;overflow:hidden;display:flex;align-items:flex-end;padding:1.4rem 2rem}
+.exp-banner svg.bg-svg{position:absolute;inset:0;width:100%;height:100%}
+.exp-banner-content{position:relative;z-index:2;display:flex;align-items:center;gap:1.2rem}
+.exp-company-logo{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.exp-company-name{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;letter-spacing:-.01em;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.exp-location{font-size:.75rem;color:rgba(255,255,255,.75);font-weight:500;margin-top:2px}
+.exp-badge-row{position:absolute;top:1rem;right:1.2rem;z-index:2;display:flex;gap:.5rem;flex-direction:column;align-items:flex-end}
+.exp-badge{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:100px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.exp-badge.current{background:rgba(255,255,255,.95);color:#1A6B4A}
+.exp-date-badge{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.8);background:rgba(0,0,0,.2);padding:3px 10px;border-radius:100px}
+.exp-body{background:var(--surface);padding:1.6rem 2rem 2rem}
+.exp-role{font-size:.95rem;font-weight:700;color:var(--accent);letter-spacing:.01em;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.exp-role::before{content:'';width:3px;height:18px;background:var(--accent);border-radius:2px;display:block}
+.exp-achievements{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-achievements li{font-size:.86rem;color:var(--grey-600);line-height:1.65;padding:8px 12px 8px 2.4rem;position:relative;background:var(--bg);border-radius:6px;border-left:2.5px solid transparent;transition:border-color .2s,background .2s}
+.exp-achievements li:hover{border-left-color:var(--accent);background:var(--accent-light)}
+.exp-achievements li::before{content:'→';position:absolute;left:10px;top:8px;color:var(--accent);font-size:.8rem;font-weight:700}
+.exp-achievements li strong{color:var(--ink);font-weight:700}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);align-items:center}
+.exp-tag{font-size:.7rem;font-weight:600;letter-spacing:.05em;padding:4px 12px;border-radius:100px;background:var(--grey-100);color:var(--grey-600);border:1px solid var(--border);transition:background .2s,color .2s,border-color .2s}
+body.edit-on .exp-tag{cursor:pointer}
+body.edit-on .exp-tag:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.tag-add-btn{display:none;font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:100px;background:transparent;border:1.5px dashed var(--accent);color:var(--accent);cursor:pointer;transition:background .2s}
+body.edit-on .tag-add-btn{display:inline-flex;align-items:center;gap:4px}
+.tag-add-btn:hover{background:var(--accent-light)}
+
+/* ═══ PROJECTS ═══ */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.1)}
+.project-top{padding:1.6rem 1.6rem 1.2rem;background:linear-gradient(135deg,var(--accent-light) 0%,rgba(255,255,255,0) 100%);border-bottom:1px solid var(--border)}
+.project-icon{font-size:2rem;margin-bottom:.7rem}
+.project-title{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);letter-spacing:-.01em}
+.project-body{padding:1.4rem 1.6rem;flex:1}
+.ps-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--grey-400);font-weight:700;margin-bottom:3px}
+.ps-text{font-size:.83rem;color:var(--grey-600);line-height:1.6}
+.project-section{margin-bottom:.9rem}
+.project-impact{display:inline-block;margin-top:.5rem;background:var(--accent);color:#fff;padding:4px 12px;border-radius:100px;font-size:.75rem;font-weight:700}
+
+/* ═══ ACHIEVEMENTS ═══ */
+#achievements{background:var(--surface)}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.achievement-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.6rem;display:flex;gap:1rem;align-items:flex-start;transition:transform .2s,border-color .2s}
+.achievement-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ach-icon-wrap{min-width:44px;height:44px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.ach-title{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ach-desc{font-size:.78rem;color:var(--grey-600);line-height:1.6}
+
+/* ═══ CERTIFICATES ═══ */
+#certificates{background:var(--bg)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+
+/* Real certificate card (with uploaded image) */
+.cert-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface);transition:transform .25s,box-shadow .25s;position:relative}
+.cert-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.cert-img-area{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--grey-100)}
+.cert-img-area img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.cert-card:hover .cert-img-area img{transform:scale(1.04)}
+/* overlay with title on image */
+.cert-img-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65));display:flex;flex-direction:column;justify-content:flex-end;padding:1rem}
+.cert-img-title{font-family:'DM Serif Display',serif;font-size:1rem;color:#fff;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cert-img-issuer{font-size:.72rem;color:rgba(255,255,255,.8);font-weight:500;margin-top:2px}
+.cert-footer{padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.cert-badge{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-light);color:var(--accent);padding:3px 10px;border-radius:100px;border:1px solid rgba(26,107,74,.2)}
+/* delete button on cert card */
+.cert-del{position:absolute;top:8px;right:8px;background:rgba(220,38,38,.85);color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.8rem;display:none;align-items:center;justify-content:center;transition:background .2s;z-index:3;backdrop-filter:blur(4px)}
+body.edit-on .cert-card:hover .cert-del{display:flex}
+
+/* Placeholder cert card (no image uploaded yet) */
+.cert-placeholder-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface);transition:transform .25s,box-shadow .25s;position:relative}
+.cert-placeholder-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.cert-ph-top{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--grey-100),var(--accent-light));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+.cert-ph-icon{font-size:2.8rem;opacity:.4}
+.cert-ph-label{font-size:.78rem;color:var(--grey-400);font-weight:600}
+/* show upload prompt in edit mode */
+.cert-ph-upload{position:absolute;inset:0;background:rgba(26,107,74,.08);display:none;align-items:center;justify-content:center;cursor:pointer}
+.cert-ph-upload span{background:var(--accent);color:#fff;border-radius:8px;padding:8px 16px;font-size:.78rem;font-weight:700}
+body.edit-on .cert-placeholder-card .cert-ph-upload{display:flex}
+.cert-ph-info{padding:1rem;border-top:1px solid var(--border)}
+.cert-ph-title{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+.cert-ph-issuer{font-size:.75rem;color:var(--grey-400)}
+.cert-ph-del{position:absolute;top:8px;right:8px;background:rgba(220,38,38,.85);color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.8rem;display:none;align-items:center;justify-content:center;z-index:3}
+body.edit-on .cert-placeholder-card:hover .cert-ph-del{display:flex}
+
+/* Add new cert button */
+.cert-add-card{border-radius:14px;border:2px dashed var(--border);background:transparent;min-height:200px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:border-color .2s,background .2s;padding:2rem}
+body.edit-on .cert-add-card{display:flex}
+.cert-add-card:hover{border-color:var(--accent);background:var(--accent-light)}
+.cert-add-card .add-icon{font-size:2.2rem;color:var(--grey-400)}
+.cert-add-card .add-text{font-size:.82rem;font-weight:700;color:var(--grey-400)}
+.cert-add-card .add-sub{font-size:.72rem;color:var(--grey-400);opacity:.7}
+
+/* ═══ EDUCATION ═══ */
+#education{background:var(--bg)}
+
+/* ═══ CONTACT ═══ */
+#contact{background:var(--surface)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.contact-info-title{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--ink);letter-spacing:-.02em;margin-bottom:.8rem}
+.contact-desc{font-size:.9rem;color:var(--grey-600);line-height:1.75;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;border-radius:8px;border:1px solid var(--border);background:var(--bg);transition:border-color .2s,transform .15s}
+.contact-link:hover{border-color:var(--accent);transform:translateX(4px)}
+.cl-icon{width:36px;height:36px;border-radius:8px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.cl-label{font-weight:700;color:var(--ink);font-size:.82rem}
+.cl-val{color:var(--grey-400);font-size:.75rem}
+.contact-form{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:2.4rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.form-group label{font-size:.78rem;font-weight:700;color:var(--grey-800);letter-spacing:.04em;text-transform:uppercase}
+.form-group input,.form-group textarea{background:var(--surface);border:1.5px solid var(--border);border-radius:6px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);transition:border-color .2s;outline:none;resize:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{min-height:120px}
+.form-submit{width:100%;padding:13px;border-radius:6px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:background .2s,transform .15s;box-shadow:0 4px 16px var(--accent-glow)}
+.form-submit:hover{background:var(--accent-mid);transform:translateY(-2px)}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
+.footer-logo{font-family:'DM Serif Display',serif;color:#fff;font-size:1.2rem;text-decoration:none}
+.footer-logo span{color:var(--accent-mid)}
+
+/* ═══ REVEAL ═══ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){#hero{grid-template-columns:1fr;padding-top:90px;gap:2.5rem;min-height:auto;padding-bottom:60px}.hero-visual{display:none}.about-grid{grid-template-columns:1fr;gap:2.5rem}.about-photo-wrap{max-width:280px}.contact-wrap{grid-template-columns:1fr;gap:2.5rem}.form-row{grid-template-columns:1fr}}
+@media(max-width:720px){.nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:1.5rem 5%;flex-direction:column;gap:1.2rem}.nav-links.open{display:flex}.hamburger{display:flex}.about-pillars{grid-template-columns:1fr}section{padding:64px 5%}#edit-toolbar{bottom:16px;right:16px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ EDIT TOOLBAR ═══════════ -->
+<div id="edit-toolbar">
+  <div id="edit-hint">✏️ Click any <strong style="color:rgba(74,210,149,.9)">green-outlined</strong> element to edit<br>🏷️ Click skill tags to rename · ➕ Add/remove tags<br>📷 Click photo area · 🏆 Upload certificates</div>
+  <button id="edit-toggle" onclick="toggleEditMode()">
+    <span id="edit-icon">✏️</span><span id="edit-label">Edit Portfolio</span>
+  </button>
+</div>
+
+<!-- ═══════════ EDIT MODAL ═══════════ -->
+<div id="edit-overlay" onclick="overlayClick(event)">
+  <div id="edit-modal">
+    <h3 id="modal-title">Edit Content</h3>
+    <div id="modal-body"></div>
+    <div class="m-actions">
+      <button class="m-cancel" onclick="closeModal()">Cancel</button>
+      <button class="m-save" id="modal-save-btn" onclick="saveModal()">Save Changes</button>
+    </div>
+    <p class="m-tip" id="modal-tip"></p>
+  </div>
+</div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Shubham<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-edit="hero-badge">Open to New Opportunities</div>
+    <h1 class="hero-name" data-edit="hero-name">Shubham<br><em>Yadav</em></h1>
+    <p class="hero-title" data-edit="hero-title">Supply Chain &amp; Logistics Professional | Mechanical Engineer</p>
+    <p class="hero-tagline" data-edit="hero-tagline">Optimizing Supply Chains, Driving Operational Efficiency — from warehouse floors to ERP dashboards.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary"><span>View Projects</span><span>→</span></a>
+      <a href="#contact" class="btn-secondary"><span>⬇</span><span>Download Resume</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num" data-edit="s1n">4+</div><div class="stat-label" data-edit="s1l">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num" data-edit="s2n">72%</div><div class="stat-label" data-edit="s2l">Block Stock Reduction</div></div>
+      <div class="stat-item"><div class="stat-num" data-edit="s3n">₹80Cr</div><div class="stat-label" data-edit="s3l">Inventory Managed</div></div>
+      <div class="stat-item"><div class="stat-num" data-edit="s4n">5</div><div class="stat-label" data-edit="s4l">Companies</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card"><div class="hc-label">Block Stock Reduction (M&amp;M)</div><div class="hc-value">72%</div><div class="hc-sub">₹80 Cr · 4 DCs · 8,000 SKUs</div><div class="hc-bar-wrap"><div class="hc-bar"><div class="hc-bar-fill" data-w="72"></div></div></div></div>
+    <div class="hero-card-row">
+      <div class="hero-card"><div class="hc-label">Warehouse Area</div><div class="hc-value">2L sqft</div><div class="hc-sub">Peak operations</div></div>
+      <div class="hero-card"><div class="hc-label">Schedule Efficiency</div><div class="hc-value">+40%</div><div class="hc-sub">Via ERP at TCI</div></div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">Key Proficiencies</div>
+      <div class="hc-bar-wrap"><div class="hc-bar-label"><span>SAP / ERP</span><span>95%</span></div><div class="hc-bar"><div class="hc-bar-fill" data-w="95"></div></div></div>
+      <div class="hc-bar-wrap" style="margin-top:.7rem"><div class="hc-bar-label"><span>Inventory Accuracy</span><span>90%</span></div><div class="hc-bar"><div class="hc-bar-fill" data-w="90"></div></div></div>
+      <div class="hc-bar-wrap" style="margin-top:.7rem"><div class="hc-bar-label"><span>Demand Forecasting</span><span>85%</span></div><div class="hc-bar"><div class="hc-bar-fill" data-w="85"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo" id="about-photo-box">
+        <div id="photo-placeholder">
+          <div class="ph-icon">👤</div>
+          <div class="ph-text">Profile Photo</div>
+          <div class="ph-hint">📷 Click below to upload</div>
+        </div>
+        <!-- Overlay with upload button — always in DOM, shown via CSS in edit mode -->
+        <div id="photo-upload-overlay">
+          <button id="photo-upload-btn" onclick="document.getElementById('photo-file-input').click()">📷 Change Photo</button>
+        </div>
+        <input type="file" id="photo-file-input" accept="image/*" onchange="handlePhotoUpload(event)">
+      </div>
+      <div class="about-accent-card">
+        <div class="aac-num" data-edit="exp-years">4+</div>
+        <div class="aac-label">Years in Supply Chain</div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title" data-edit="about-h">Where Engineering Precision Meets Supply Chain Excellence</h2>
+      <p data-edit="about-p1">A <strong>Mechanical Engineer turned Supply Chain professional</strong> with 4+ years of hands-on experience across automotive, manufacturing, FMCG, and BPO sectors. I bring an engineer's eye for systems and a logistics professional's instinct for flow — whether on the warehouse floor or inside an ERP dashboard.</p>
+      <p data-edit="about-p2">Proven track record in <strong>SAP Warehouse Management</strong>, inventory optimisation, and cross-functional team leadership. Skilled in applying <strong>Lean practices</strong> (JIT, KANBAN, 5S, Kaizen, VSM) to drive operational efficiency and cost reduction from the ground up.</p>
+      <p data-edit="about-p3">Currently at Genpact on the Nissan Motor UK project, managing <strong>SKU-level demand forecasting</strong>, trade documentation, and multi-DC inventory planning in an international supply chain environment.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-icon">📦</div><div class="pillar-title" data-edit="p1t">Inventory Management</div><div class="pillar-sub" data-edit="p1s">Stock optimization &amp; accuracy</div></div>
+        <div class="pillar"><div class="pillar-icon">🏭</div><div class="pillar-title" data-edit="p2t">Warehouse Operations</div><div class="pillar-sub" data-edit="p2s">Layout, processes &amp; compliance</div></div>
+        <div class="pillar"><div class="pillar-icon">🚚</div><div class="pillar-title" data-edit="p3t">Logistics &amp; Distribution</div><div class="pillar-sub" data-edit="p3s">Last-mile &amp; fleet coordination</div></div>
+        <div class="pillar"><div class="pillar-icon">🔗</div><div class="pillar-title" data-edit="p4t">Supply Chain Planning</div><div class="pillar-sub" data-edit="p4s">Demand forecasting &amp; S&amp;OP</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title" data-edit="skills-h">Core Skills &amp; Capabilities</h2>
+    <p class="section-desc" data-edit="skills-d">A comprehensive toolkit built across years of frontline and strategic supply chain roles.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">📦</div><div class="skill-name" data-edit="sk1">Inventory Management</div><div class="skill-level"><div class="skill-fill" data-w="95"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏭</div><div class="skill-name" data-edit="sk2">Warehouse Operations</div><div class="skill-level"><div class="skill-fill" data-w="92"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔗</div><div class="skill-name" data-edit="sk3">Supply Chain Planning</div><div class="skill-level"><div class="skill-fill" data-w="88"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🚚</div><div class="skill-name" data-edit="sk4">Logistics Coordination</div><div class="skill-level"><div class="skill-fill" data-w="90"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🤝</div><div class="skill-name" data-edit="sk5">Vendor Management</div><div class="skill-level"><div class="skill-fill" data-w="85"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📈</div><div class="skill-name" data-edit="sk6">Demand Forecasting</div><div class="skill-level"><div class="skill-fill" data-w="82"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📊</div><div class="skill-name" data-edit="sk7">Data Analysis &amp; Power BI</div><div class="skill-level"><div class="skill-fill" data-w="87"></div></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">⚙️</div><div class="skill-name" data-edit="sk8">Process Improvement</div><div class="skill-level"><div class="skill-fill" data-w="93"></div></div></div>
+  </div>
+  <div class="tools-section reveal">
+    <div class="tools-title">Tools &amp; Software</div>
+    <div class="tools-grid" id="tools-grid">
+      <div class="tool-pill" data-edit="tool1"><div class="tool-dot"></div>SAP MM / EWM</div>
+      <div class="tool-pill" data-edit="tool2"><div class="tool-dot"></div>Mainframe ERP</div>
+      <div class="tool-pill" data-edit="tool3"><div class="tool-dot"></div>Power BI</div>
+      <div class="tool-pill" data-edit="tool4"><div class="tool-dot"></div>Excel (Advanced / Macros)</div>
+      <div class="tool-pill" data-edit="tool5"><div class="tool-dot"></div>SQL / ETL</div>
+      <div class="tool-pill" data-edit="tool6"><div class="tool-dot"></div>VBA Scripting</div>
+      <div class="tool-pill" data-edit="tool7"><div class="tool-dot"></div>ProRex Portal</div>
+    </div>
+  </div>
+  <div class="tools-section reveal" style="margin-top:1.5rem">
+    <div class="tools-title">Lean &amp; Quality Methodologies</div>
+    <div class="tools-grid" id="lean-grid">
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean1">⚙️ JIT</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean2">📋 KANBAN</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean3">🧹 5S</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean4">💡 Kaizen</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean5">🗺️ VSM</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean6">📊 ABC Analysis</div>
+      <div class="tool-pill" style="border-color:var(--accent);color:var(--accent)" data-edit="lean7">🔄 FIFO / LIFO</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-desc">4+ years of progressive supply chain leadership across automotive, manufacturing, FMCG, and BPO sectors.</p>
+  </div>
+  <div class="exp-grid">
+
+    <!-- GENPACT -->
+    <div class="exp-card reveal">
+      <div class="exp-banner">
+        <svg class="bg-svg" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E345C"/><stop offset="100%" stop-color="#0f1e3a"/></linearGradient></defs><rect width="900" height="140" fill="url(#gg1)"/><circle cx="820" cy="-20" r="120" fill="#4AABCA" opacity="0.12"/><circle cx="700" cy="160" r="90" fill="#DF6263" opacity="0.1"/><line x1="0" y1="35" x2="900" y2="35" stroke="#4AABCA" stroke-width="0.5" opacity="0.2"/><line x1="0" y1="70" x2="900" y2="70" stroke="#4AABCA" stroke-width="0.5" opacity="0.2"/><line x1="0" y1="105" x2="900" y2="105" stroke="#4AABCA" stroke-width="0.5" opacity="0.2"/><rect x="620" y="90" width="18" height="40" rx="2" fill="#4AABCA" opacity="0.4"/><rect x="645" y="65" width="18" height="65" rx="2" fill="#4AABCA" opacity="0.5"/><rect x="670" y="75" width="18" height="55" rx="2" fill="#DF6263" opacity="0.45"/><rect x="695" y="50" width="18" height="80" rx="2" fill="#4AABCA" opacity="0.55"/><rect x="720" y="40" width="18" height="90" rx="2" fill="#4AABCA" opacity="0.6"/><rect x="745" y="55" width="18" height="75" rx="2" fill="#DF6263" opacity="0.4"/><polyline points="610,95 640,68 680,78 720,42 760,58 800,30" fill="none" stroke="#4AABCA" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/><circle cx="720" cy="42" r="3.5" fill="#4AABCA" opacity="0.8"/></svg>
+        <div class="exp-badge-row"><span class="exp-badge current">Current Role</span><span class="exp-date-badge" data-edit="e1-date">Jan 2025 — Present</span></div>
+        <div class="exp-banner-content"><div class="exp-company-logo">🤖</div><div><div class="exp-company-name" data-edit="e1-company">Genpact India Pvt. Ltd.</div><div class="exp-location" data-edit="e1-loc">📍 Jodhpur, Rajasthan · Project: Nissan Motor UK</div></div></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role" data-edit="e1-role">Business Analyst</div>
+        <ul class="exp-achievements">
+          <li data-edit="e1-a1">Executed <strong>SKU-level demand forecasting</strong> and order management in ERP (SAP MM, SAP EWM, Mainframe) ensuring alignment across Warehousing, Sales &amp; Procurement teams</li>
+          <li data-edit="e1-a2">Implemented inventory control procedures aligned with <strong>CPI requirements</strong>, optimising stock levels, reducing lead time, and improving customer satisfaction</li>
+          <li data-edit="e1-a3">Managed <strong>stock movement planning</strong> across Distribution Centres, monitoring optimal inventory levels to meet customer service targets</li>
+          <li data-edit="e1-a4">Prepared trade documentation — <strong>COO, COI</strong> against Bills of Lading — ensuring full compliance with international shipping regulations</li>
+          <li data-edit="e1-a5">Reviewed and validated <strong>pre-invoices from international vessel suppliers</strong>; processed timely approvals via ProRex portal</li>
+        </ul>
+        <div class="exp-tags" id="e1-tags">
+          <span class="exp-tag" data-tag-group="e1">SAP MM</span><span class="exp-tag" data-tag-group="e1">SAP EWM</span><span class="exp-tag" data-tag-group="e1">Power BI</span><span class="exp-tag" data-tag-group="e1">Demand Forecasting</span><span class="exp-tag" data-tag-group="e1">Trade Documentation</span><span class="exp-tag" data-tag-group="e1">SQL / ETL</span>
+          <button class="tag-add-btn" onclick="addTag('e1-tags')">＋ Add Skill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOROSIL -->
+    <div class="exp-card reveal">
+      <div class="exp-banner">
+        <svg class="bg-svg" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0057A8"/><stop offset="100%" stop-color="#003d7a"/></linearGradient></defs><rect width="900" height="140" fill="url(#gg2)"/><ellipse cx="780" cy="70" rx="110" ry="110" fill="white" opacity="0.04"/><rect x="580" y="40" width="30" height="25" rx="2" fill="white" opacity="0.12"/><rect x="615" y="40" width="30" height="25" rx="2" fill="white" opacity="0.1"/><rect x="650" y="40" width="30" height="25" rx="2" fill="white" opacity="0.12"/><rect x="685" y="40" width="30" height="25" rx="2" fill="white" opacity="0.08"/><rect x="580" y="70" width="30" height="25" rx="2" fill="white" opacity="0.1"/><rect x="615" y="70" width="30" height="25" rx="2" fill="white" opacity="0.14"/><rect x="650" y="70" width="30" height="25" rx="2" fill="white" opacity="0.1"/><rect x="685" y="70" width="30" height="25" rx="2" fill="white" opacity="0.12"/><rect x="580" y="100" width="135" height="8" rx="4" fill="white" opacity="0.15"/></svg>
+        <div class="exp-badge-row"><span class="exp-date-badge" data-edit="e2-date">Sep 2024 — Jan 2025</span></div>
+        <div class="exp-banner-content"><div class="exp-company-logo">🏭</div><div><div class="exp-company-name" data-edit="e2-company">Borosil Ltd.</div><div class="exp-location" data-edit="e2-loc">📍 Jaipur, Rajasthan · B2B Crockery Distribution</div></div></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role" data-edit="e2-role">Warehouse Incharge</div>
+        <ul class="exp-achievements">
+          <li data-edit="e2-a1">Managed a warehouse of <strong>67,000 sq. ft.</strong> with 4,642 pallet locations capable of storing <strong>1.5 lakh boxes</strong></li>
+          <li data-edit="e2-a2">Oversaw full B2B (Dealer/Distributor) warehouse operations ensuring high efficiency, stock accuracy, and customer satisfaction</li>
+          <li data-edit="e2-a3">Coordinated with cross-functional teams to <strong>optimise inventory levels</strong> and streamline inbound/outbound flows</li>
+          <li data-edit="e2-a4">Handled manpower deployment for peak operational throughput, achieving average billing of <strong>₹60 Lacs</strong></li>
+          <li data-edit="e2-a5">Led the <strong>SPR Rack Installation Project</strong> from initiation to operational go-live, ensuring timely and seamless integration</li>
+        </ul>
+        <div class="exp-tags" id="e2-tags">
+          <span class="exp-tag" data-tag-group="e2">Warehouse Management</span><span class="exp-tag" data-tag-group="e2">Inventory Control</span><span class="exp-tag" data-tag-group="e2">Manpower Planning</span><span class="exp-tag" data-tag-group="e2">SPR Rack Installation</span><span class="exp-tag" data-tag-group="e2">B2B Operations</span>
+          <button class="tag-add-btn" onclick="addTag('e2-tags')">＋ Add Skill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAHINDRA -->
+    <div class="exp-card reveal">
+      <div class="exp-banner">
+        <svg class="bg-svg" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#3d0000"/></linearGradient></defs><rect width="900" height="140" fill="url(#gg3)"/><circle cx="800" cy="70" r="55" fill="none" stroke="#C8102E" stroke-width="1.5" opacity="0.3"/><circle cx="800" cy="70" r="35" fill="none" stroke="#C8102E" stroke-width="1" opacity="0.25"/><circle cx="800" cy="70" r="15" fill="#C8102E" opacity="0.2"/><rect x="793" y="5" width="14" height="18" rx="3" fill="#C8102E" opacity="0.25"/><rect x="793" y="117" width="14" height="18" rx="3" fill="#C8102E" opacity="0.25"/><rect x="735" y="63" width="18" height="14" rx="3" fill="#C8102E" opacity="0.25"/><rect x="847" y="63" width="18" height="14" rx="3" fill="#C8102E" opacity="0.25"/><circle cx="580" cy="50" r="8" fill="#C8102E" opacity="0.5"/><circle cx="640" cy="80" r="6" fill="#C8102E" opacity="0.35"/><circle cx="700" cy="45" r="8" fill="#C8102E" opacity="0.5"/><line x1="580" y1="50" x2="640" y2="80" stroke="#C8102E" stroke-width="1.5" opacity="0.3"/><line x1="640" y1="80" x2="700" y2="45" stroke="#C8102E" stroke-width="1.5" opacity="0.3"/></svg>
+        <div class="exp-badge-row"><span class="exp-date-badge" data-edit="e3-date">May 2023 — Sep 2024</span></div>
+        <div class="exp-banner-content"><div class="exp-company-logo">🚗</div><div><div class="exp-company-name" data-edit="e3-company">Mahindra &amp; Mahindra Group</div><div class="exp-location" data-edit="e3-loc">📍 Jaipur, Rajasthan · Automotive Spare Parts</div></div></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role" data-edit="e3-role">Warehouse Operation Executive</div>
+        <ul class="exp-achievements">
+          <li data-edit="e3-a1">Managed <strong>4 CFA warehouses (2,00,000 sq. ft.)</strong>, leading 10+ members for end-to-end order execution — Inbound to Outbound</li>
+          <li data-edit="e3-a2">Led <strong>QC Story Project</strong> — reduced block stock worth <strong>₹80 Cr. &amp; 8,000 SKUs</strong> across 4 DCs by <strong>72%</strong>, awarded by M&amp;M leadership</li>
+          <li data-edit="e3-a3">Implemented inventory control measures improving accuracy, reducing lead time, and enhancing <strong>OTD performance</strong></li>
+          <li data-edit="e3-a4">Tracked inventory ageing using <strong>ABC Methodology</strong>; executed monthly replenishment and coverage planning</li>
+          <li data-edit="e3-a5">Responsible for <strong>Annual Physical Inventory (API)</strong> from PID creation to PID posting, and daily SAP troubleshooting</li>
+        </ul>
+        <div class="exp-tags" id="e3-tags">
+          <span class="exp-tag" data-tag-group="e3">SAP WM</span><span class="exp-tag" data-tag-group="e3">ABC Analysis</span><span class="exp-tag" data-tag-group="e3">FIFO / LIFO</span><span class="exp-tag" data-tag-group="e3">OTD Management</span><span class="exp-tag" data-tag-group="e3">SLA Compliance</span><span class="exp-tag" data-tag-group="e3">Automotive</span>
+          <button class="tag-add-btn" onclick="addTag('e3-tags')">＋ Add Skill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TCI -->
+    <div class="exp-card reveal">
+      <div class="exp-banner">
+        <svg class="bg-svg" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a3a2a"/><stop offset="100%" stop-color="#0f2918"/></linearGradient></defs><rect width="900" height="140" fill="url(#gg4)"/><path d="M0 100 L900 100" stroke="#E87722" stroke-width="2" opacity="0.2"/><path d="M0 108 L900 108" stroke="white" stroke-width="1.5" stroke-dasharray="20,15" opacity="0.15"/><rect x="620" y="60" width="90" height="40" rx="4" fill="#E87722" opacity="0.25"/><rect x="710" y="68" width="40" height="32" rx="3" fill="#E87722" opacity="0.2"/><circle cx="645" cy="103" r="10" fill="#E87722" opacity="0.35"/><circle cx="690" cy="103" r="10" fill="#E87722" opacity="0.35"/><circle cx="730" cy="103" r="10" fill="#E87722" opacity="0.35"/><circle cx="520" cy="75" r="5" fill="#E87722" opacity="0.6"/><circle cx="565" cy="55" r="4" fill="#E87722" opacity="0.5"/><circle cx="590" cy="70" r="5" fill="#E87722" opacity="0.6"/><line x1="520" y1="75" x2="565" y2="55" stroke="#E87722" stroke-width="1.5" opacity="0.35" stroke-dasharray="4,3"/><line x1="565" y1="55" x2="590" y2="70" stroke="#E87722" stroke-width="1.5" opacity="0.35" stroke-dasharray="4,3"/><line x1="590" y1="70" x2="620" y2="80" stroke="#E87722" stroke-width="1.5" opacity="0.35" stroke-dasharray="4,3"/></svg>
+        <div class="exp-badge-row"><span class="exp-date-badge" data-edit="e4-date">Jul 2022 — Apr 2023</span></div>
+        <div class="exp-banner-content"><div class="exp-company-logo">🚚</div><div><div class="exp-company-name" data-edit="e4-company">TCI Supply Chain Solutions</div><div class="exp-location" data-edit="e4-loc">📍 Dharwad, Karnataka · Tata Hitachi Project</div></div></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role" data-edit="e4-role">Logistics Officer</div>
+        <ul class="exp-achievements">
+          <li data-edit="e4-a1">Managed <strong>end-to-end logistics</strong> — vehicle planning, part scheduling, purchasing, and placement per monthly targets (Tata Hitachi project)</li>
+          <li data-edit="e4-a2">Implemented SAP ERP, streamlining supply chain operations and <strong>enhancing data visibility</strong></li>
+          <li data-edit="e4-a3">Improved planning &amp; scheduling efficiency by <strong>40%</strong> through maintaining data integrity and accuracy</li>
+          <li data-edit="e4-a4">Negotiated contracts securing <strong>cost savings of up to 15% annually</strong></li>
+        </ul>
+        <div class="exp-tags" id="e4-tags">
+          <span class="exp-tag" data-tag-group="e4">SAP ERP</span><span class="exp-tag" data-tag-group="e4">Vehicle Planning</span><span class="exp-tag" data-tag-group="e4">Contract Negotiation</span><span class="exp-tag" data-tag-group="e4">Logistics Scheduling</span>
+          <button class="tag-add-btn" onclick="addTag('e4-tags')">＋ Add Skill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CROMPTON GREAVES -->
+    <div class="exp-card reveal">
+      <div class="exp-banner">
+        <svg class="bg-svg" viewBox="0 0 900 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#003087"/><stop offset="100%" stop-color="#001a50"/></linearGradient></defs><rect width="900" height="140" fill="url(#gg5)"/><path d="M520 70 L560 70 L560 40 L620 40 L620 70 L680 70 L680 100 L740 100" fill="none" stroke="#5b9bd5" stroke-width="1.5" opacity="0.35"/><circle cx="560" cy="40" r="4" fill="#5b9bd5" opacity="0.6"/><circle cx="620" cy="40" r="4" fill="#5b9bd5" opacity="0.6"/><circle cx="680" cy="100" r="4" fill="#5b9bd5" opacity="0.6"/><polygon points="785,20 770,70 785,70 765,120 800,60 782,60" fill="white" opacity="0.12"/><polyline points="530,110 580,80 640,90 700,55 760,65 820,40" fill="none" stroke="#5b9bd5" stroke-width="2" opacity="0.3"/></svg>
+        <div class="exp-badge-row"><span class="exp-date-badge" data-edit="e5-date">Mar 2021 — Jun 2022</span></div>
+        <div class="exp-banner-content"><div class="exp-company-logo">⚡</div><div><div class="exp-company-name" data-edit="e5-company">Crompton Greaves Power &amp; Industrial Solutions</div><div class="exp-location" data-edit="e5-loc">📍 Malanpur, Madhya Pradesh · Manufacturing</div></div></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role" data-edit="e5-role">Engineer Trainee</div>
+        <ul class="exp-achievements">
+          <li data-edit="e5-a1">Oversaw <strong>outbound operations</strong> with CFT team to meet daily production targets and dispatch schedules</li>
+          <li data-edit="e5-a2">Prepared <strong>MIS reports and Power BI dashboards</strong> for senior management, providing insights for strategic decision-making</li>
+          <li data-edit="e5-a3">Commended for <strong>practical applicability</strong> of operational improvement recommendations by faculty and industry professionals</li>
+        </ul>
+        <div class="exp-tags" id="e5-tags">
+          <span class="exp-tag" data-tag-group="e5">Power BI</span><span class="exp-tag" data-tag-group="e5">MIS Reporting</span><span class="exp-tag" data-tag-group="e5">Outbound Operations</span><span class="exp-tag" data-tag-group="e5">Manufacturing</span>
+          <button class="tag-add-btn" onclick="addTag('e5-tags')">＋ Add Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="section-head reveal"><div class="section-label">Work</div><h2 class="section-title">Key Projects</h2><p class="section-desc">High-impact initiatives that transformed operations and delivered measurable results.</p></div>
+  <div class="projects-grid">
+    <div class="project-card reveal"><div class="project-top"><div class="project-icon">📉</div><div class="project-title" data-edit="pr1-t">QC Story — Block Stock Reduction</div></div><div class="project-body"><div class="project-section"><div class="ps-label">Objective</div><div class="ps-text" data-edit="pr1-o">Reduce dead and blocked inventory worth ₹80 Cr. across 8,000 SKUs in 4 Distribution Centres at Mahindra &amp; Mahindra.</div></div><div class="project-section"><div class="ps-label">Role</div><div class="ps-text" data-edit="pr1-r">Led the QC Story project; designed ABC methodology framework and executed phased stock clearance plan.</div></div><div class="project-section"><div class="ps-label">Impact</div><div class="ps-text" data-edit="pr1-i">72% reduction in block stock — dramatically improved working capital and inventory health across all 4 DCs.</div></div><span class="project-impact" data-edit="pr1-tag">72% Reduction | ₹80 Cr.</span></div></div>
+    <div class="project-card reveal"><div class="project-top"><div class="project-icon">🏗️</div><div class="project-title" data-edit="pr2-t">SPR Rack Installation — Borosil</div></div><div class="project-body"><div class="project-section"><div class="ps-label">Objective</div><div class="ps-text" data-edit="pr2-o">Plan, procure, and execute full SPR racking system installation in 67,000 sq. ft. warehouse at Borosil Ltd.</div></div><div class="project-section"><div class="ps-label">Role</div><div class="ps-text" data-edit="pr2-r">Project lead from initiation to go-live, coordinating vendors, civil team, and warehouse staff for zero-downtime delivery.</div></div><div class="project-section"><div class="ps-label">Impact</div><div class="ps-text" data-edit="pr2-i">4,642 pallet locations commissioned on schedule with seamless integration and zero operational disruption.</div></div><span class="project-impact" data-edit="pr2-tag">4,642 Pallet Locations</span></div></div>
+    <div class="project-card reveal"><div class="project-top"><div class="project-icon">🤖</div><div class="project-title" data-edit="pr3-t">SAP ERP Implementation — TCI</div></div><div class="project-body"><div class="project-section"><div class="ps-label">Objective</div><div class="ps-text" data-edit="pr3-o">Implement and stabilise SAP ERP for logistics operations on the Tata Hitachi Construction &amp; Equipment project.</div></div><div class="project-section"><div class="ps-label">Role</div><div class="ps-text" data-edit="pr3-r">Process owner for vehicle planning, data migration, and team onboarding to the new system.</div></div><div class="project-section"><div class="ps-label">Impact</div><div class="ps-text" data-edit="pr3-i">40% improvement in planning efficiency; 15% annual cost savings from renegotiated supplier contracts.</div></div><span class="project-impact" data-edit="pr3-tag">+40% Efficiency</span></div></div>
+    <div class="project-card reveal"><div class="project-top"><div class="project-icon">📊</div><div class="project-title" data-edit="pr4-t">Nissan UK — Demand Forecasting</div></div><div class="project-body"><div class="project-section"><div class="ps-label">Objective</div><div class="ps-text" data-edit="pr4-o">SKU-level demand forecasting and multi-DC inventory planning for Nissan Motor UK new product introductions and campaigns.</div></div><div class="project-section"><div class="ps-label">Role</div><div class="ps-text" data-edit="pr4-r">Business Analyst; built Power BI dashboards, handled trade documentation, and validated supplier invoices via ProRex.</div></div><div class="project-section"><div class="ps-label">Impact</div><div class="ps-text" data-edit="pr4-i">Improved order execution accuracy, reduced lead times, full compliance with international shipping regulations.</div></div><span class="project-impact" data-edit="pr4-tag">Global Supply Chain</span></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+<section id="achievements">
+  <div class="section-head reveal"><div class="section-label">Recognition</div><h2 class="section-title">Key Achievements</h2><p class="section-desc">Milestones reflecting a commitment to operational excellence and continuous improvement.</p></div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">🏆</div><div><div class="ach-title" data-edit="ac1t">QC Story Award — M&amp;M</div><div class="ach-desc" data-edit="ac1d">Awarded by Mahindra &amp; Mahindra for reducing block stock worth ₹80 Cr. by 72% across 4 DCs and 8,000 SKUs.</div></div></div>
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">📦</div><div><div class="ach-title" data-edit="ac2t">8,000 SKU Inventory Overhaul</div><div class="ach-desc" data-edit="ac2d">Led complete stock rationalisation across Mahindra's distribution network, driving significant improvements in inventory management.</div></div></div>
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">🏗️</div><div><div class="ach-title" data-edit="ac3t">SPR Rack Installation — Borosil</div><div class="ach-desc" data-edit="ac3d">Delivered full racking project on schedule in 67,000 sq. ft. facility, activating 4,642 pallet locations with zero downtime.</div></div></div>
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">⚡</div><div><div class="ach-title" data-edit="ac4t">+40% Scheduling Improvement</div><div class="ach-desc" data-edit="ac4d">Improved logistics planning &amp; scheduling efficiency by 40% through SAP ERP implementation at TCI Supply Chain.</div></div></div>
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">💰</div><div><div class="ach-title" data-edit="ac5t">15% Annual Cost Savings</div><div class="ach-desc" data-edit="ac5d">Negotiated supplier and customer contracts at TCI, securing 15% annual savings through strategic vendor management.</div></div></div>
+    <div class="achievement-card reveal"><div class="ach-icon-wrap">🌍</div><div><div class="ach-title" data-edit="ac6t">International Supply Chain — Nissan UK</div><div class="ach-desc" data-edit="ac6d">Managing global supply chain for Nissan Motor UK at Genpact — multi-DC inventory planning and ERP-driven forecasting.</div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTIFICATES ═══════════ -->
+<section id="certificates">
+  <div class="section-head reveal">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certificates &amp; Awards</h2>
+    <p class="section-desc">Professional certifications and recognition earned throughout my career. <span id="cert-edit-tip" style="display:none;color:var(--accent);font-weight:600;font-size:.85rem">— Enable Edit Mode to add, edit or remove certificates.</span></p>
+  </div>
+  <div class="cert-grid" id="cert-grid">
+
+    <!-- Placeholder card 1 — editable title/issuer, click to upload image -->
+    <div class="cert-placeholder-card reveal" id="cp1">
+      <div class="cert-ph-top">
+        <div class="cert-ph-icon">🏆</div>
+        <div class="cert-ph-label">QC Story Award</div>
+        <div class="cert-ph-upload" onclick="uploadForPlaceholder('cp1')"><span>📷 Upload Image</span></div>
+      </div>
+      <div class="cert-ph-info">
+        <div class="cert-ph-title" data-edit="cp1-title">QC Story Project Award</div>
+        <div class="cert-ph-issuer" data-edit="cp1-issuer">Mahindra &amp; Mahindra Ltd.</div>
+      </div>
+      <button class="cert-ph-del" onclick="deleteCertCard('cp1')" title="Delete">✕</button>
+    </div>
+
+    <!-- Placeholder card 2 -->
+    <div class="cert-placeholder-card reveal" id="cp2">
+      <div class="cert-ph-top">
+        <div class="cert-ph-icon">📜</div>
+        <div class="cert-ph-label">Certificate</div>
+        <div class="cert-ph-upload" onclick="uploadForPlaceholder('cp2')"><span>📷 Upload Image</span></div>
+      </div>
+      <div class="cert-ph-info">
+        <div class="cert-ph-title" data-edit="cp2-title">Certificate of Achievement</div>
+        <div class="cert-ph-issuer" data-edit="cp2-issuer">Issuing Organization</div>
+      </div>
+      <button class="cert-ph-del" onclick="deleteCertCard('cp2')" title="Delete">✕</button>
+    </div>
+
+    <!-- Placeholder card 3 -->
+    <div class="cert-placeholder-card reveal" id="cp3">
+      <div class="cert-ph-top">
+        <div class="cert-ph-icon">🎓</div>
+        <div class="cert-ph-label">Training Certificate</div>
+        <div class="cert-ph-upload" onclick="uploadForPlaceholder('cp3')"><span>📷 Upload Image</span></div>
+      </div>
+      <div class="cert-ph-info">
+        <div class="cert-ph-title" data-edit="cp3-title">Professional Training</div>
+        <div class="cert-ph-issuer" data-edit="cp3-issuer">Issuing Organization</div>
+      </div>
+      <button class="cert-ph-del" onclick="deleteCertCard('cp3')" title="Delete">✕</button>
+    </div>
+
+    <!-- Add new card button -->
+    <div class="cert-add-card" onclick="openCertModal()">
+      <div class="add-icon">＋</div>
+      <div class="add-text">Add Certificate / Award</div>
+      <div class="add-sub">Click to upload image &amp; add details</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EDUCATION ═══════════ -->
+<section id="education">
+  <div class="section-head reveal"><div class="section-label">Education</div><h2 class="section-title">Academic Foundation</h2><p class="section-desc">Engineering discipline powering a systems-thinking approach to every supply chain challenge.</p></div>
+  <div class="reveal" style="max-width:720px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.05)">
+      <div style="position:relative;height:100px;overflow:hidden">
+        <svg viewBox="0 0 720 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="eduG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A6B4A"/><stop offset="100%" stop-color="#0f3d2a"/></linearGradient></defs><rect width="720" height="100" fill="url(#eduG)"/><circle cx="600" cy="-10" r="80" fill="white" opacity="0.05"/><rect x="480" y="30" width="60" height="6" rx="3" fill="white" opacity="0.15"/><rect x="480" y="42" width="45" height="4" rx="2" fill="white" opacity="0.1"/><rect x="480" y="52" width="50" height="4" rx="2" fill="white" opacity="0.1"/><polygon points="560,35 590,22 620,35 590,48" fill="white" opacity="0.18"/><rect x="589" y="35" width="2" height="20" fill="white" opacity="0.15"/><circle cx="590" cy="56" r="4" fill="white" opacity="0.2"/></svg>
+        <div style="position:relative;z-index:2;padding:1.2rem 2rem;display:flex;align-items:center;gap:1rem;height:100%">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎓</div>
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.3)" data-edit="edu-inst">Rustam Ji Institute of Technology, BSF Academy</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.75);margin-top:2px" data-edit="edu-loc">📍 Tekanpur, Madhya Pradesh</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:1.6rem 2rem 2rem">
+        <div style="font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:8px"><span style="display:block;width:3px;height:18px;background:var(--accent);border-radius:2px"></span><span data-edit="edu-deg">Bachelor of Mechanical Engineering</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.2rem">
+          <div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);font-weight:600;margin-bottom:3px">Duration</div><div style="font-size:.9rem;font-weight:600;color:var(--ink)" data-edit="edu-dur">2018 – 2022</div></div>
+          <div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);font-weight:600;margin-bottom:3px">Grade</div><div style="font-size:.9rem;font-weight:700;color:var(--accent)" data-edit="edu-grade">8.6 CGPA</div></div>
+          <div><div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--grey-400);font-weight:600;margin-bottom:3px">Field</div><div style="font-size:.9rem;font-weight:600;color:var(--ink)" data-edit="edu-field">Mechanical Engineering</div></div>
+        </div>
+        <p style="font-size:.85rem;color:var(--grey-600);line-height:1.7" data-edit="edu-desc">Engineering fundamentals — thermodynamics, production systems, and industrial processes — form the analytical backbone behind every supply chain decision. Commended for practical applicability of findings and recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="section-head reveal"><div class="section-label">Get In Touch</div><h2 class="section-title">Let's Work Together</h2></div>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <h3 class="contact-info-title" data-edit="ct-head">Open to new challenges and collaborations.</h3>
+      <p class="contact-desc" data-edit="ct-desc">Whether you're looking for a supply chain analyst, warehouse expert, or just want to connect — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a href="#" class="contact-link"><div class="cl-icon">✉️</div><div class="cl-text"><div class="cl-label">Email</div><div class="cl-val" data-edit="ct-email">Shubhamyadav850691@gmail.com</div></div></a>
+        <a href="#" class="contact-link"><div class="cl-icon">💼</div><div class="cl-text"><div class="cl-label">LinkedIn</div><div class="cl-val" data-edit="ct-li">linkedin.com/in/shubhamyadav850691</div></div></a>
+        <a href="#" class="contact-link"><div class="cl-icon">📞</div><div class="cl-text"><div class="cl-label">Phone</div><div class="cl-val" data-edit="ct-phone">+91-8506918671</div></div></a>
+        <a href="#" class="contact-link"><div class="cl-icon">📍</div><div class="cl-text"><div class="cl-label">Location</div><div class="cl-val" data-edit="ct-loc">Jaipur, Rajasthan</div></div></a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row"><div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div><div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div></div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="How can I help?"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project or opportunity..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit(event)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#hero" class="footer-logo">Shubham<span>.</span>Yadav</a>
+  <span>© 2025 Shubham Yadav · Supply Chain &amp; Logistics Professional</span>
+  <span>Jaipur, Rajasthan ⚡</span>
+</footer>
+
+<!-- hidden file inputs for cert placeholder upload -->
+<input type="file" id="ph-file-input" accept="image/*" style="display:none">
+
+<script>
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let editMode = false;
+let modalTarget = null; // { type, el, extra }
+let certIdCounter = 100;
+
+// ═══════════════════════════════════════════════════
+//  PERSISTENCE
+// ═══════════════════════════════════════════════════
+function save(key, val) { try { localStorage.setItem('pf-' + key, JSON.stringify(val)); } catch(e){} }
+function load(key) { try { const v = localStorage.getItem('pf-' + key); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+
+function loadAll() {
+  // text edits
+  const edits = load('edits') || {};
+  Object.keys(edits).forEach(k => {
+    const el = document.querySelector('[data-edit="' + k + '"]');
+    if (el) el.innerHTML = edits[k];
+  });
+  // photo
+  const photo = load('photo');
+  if (photo) applyPhoto(photo);
+  // certs
+  const certs = load('certs') || [];
+  certs.forEach(c => buildCertCard(c));
+  // placeholder states (image replaced)
+  const phImages = load('ph-images') || {};
+  Object.keys(phImages).forEach(id => {
+    convertPlaceholderToReal(id, phImages[id].src, phImages[id].title, phImages[id].issuer);
+  });
+}
+
+function saveEdits() {
+  const edits = {};
+  document.querySelectorAll('[data-edit]').forEach(el => {
+    edits[el.getAttribute('data-edit')] = el.innerHTML;
+  });
+  save('edits', edits);
+}
+
+// ═══════════════════════════════════════════════════
+//  EDIT MODE TOGGLE
+// ═══════════════════════════════════════════════════
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-on', editMode);
+  document.getElementById('edit-toggle').classList.toggle('active', editMode);
+  document.getElementById('edit-label').textContent = editMode ? 'Exit Edit Mode' : 'Edit Portfolio';
+  document.getElementById('edit-icon').textContent = editMode ? '✓' : '✏️';
+  document.getElementById('cert-edit-tip').style.display = editMode ? 'inline' : 'none';
+}
+
+// ═══════════════════════════════════════════════════
+//  TEXT EDIT MODAL
+// ═══════════════════════════════════════════════════
+function openTextModal(el) {
+  modalTarget = { type: 'text', el };
+  const key = el.getAttribute('data-edit');
+  const isRich = el.innerHTML.includes('<strong>') || el.innerHTML.includes('<em>') || el.tagName === 'P' || el.tagName === 'LI';
+  const label = key.replace(/-/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+
+  document.getElementById('modal-title').textContent = 'Edit: ' + label;
+  document.getElementById('modal-save-btn').textContent = 'Save Changes';
+  document.getElementById('modal-tip').textContent = isRich ? 'HTML tags allowed: <strong>, <em>, <br>' : 'Plain text — keep it concise.';
+
+  if (isRich) {
+    document.getElementById('modal-body').innerHTML =
+      '<label class="m-label">Content</label>' +
+      '<textarea class="m-textarea" id="m-val" rows="5">' + el.innerHTML + '</textarea>';
+  } else {
+    document.getElementById('modal-body').innerHTML =
+      '<label class="m-label">Text</label>' +
+      '<input class="m-input" id="m-val" type="text" value="' + el.textContent.trim().replace(/"/g,'&quot;') + '">';
+  }
+  openOverlay();
+  setTimeout(() => { const v = document.getElementById('m-val'); if(v) v.focus(); }, 80);
+}
+
+function openTagModal(tagEl) {
+  modalTarget = { type: 'tag', el: tagEl };
+  document.getElementById('modal-title').textContent = 'Edit Skill Tag';
+  document.getElementById('modal-save-btn').textContent = 'Save Tag';
+  document.getElementById('modal-tip').textContent = 'Click Save to update. The tag will update instantly.';
+  document.getElementById('modal-body').innerHTML =
+    '<label class="m-label">Skill / Tag Name</label>' +
+    '<input class="m-input" id="m-val" type="text" value="' + tagEl.textContent.trim().replace(/"/g,'&quot;') + '">';
+  openOverlay();
+  setTimeout(() => { const v = document.getElementById('m-val'); if(v) v.focus(); }, 80);
+}
+
+function saveModal() {
+  if (!modalTarget) return;
+  const val = document.getElementById('m-val').value.trim();
+  if (!val) return;
+
+  if (modalTarget.type === 'text') {
+    const el = modalTarget.el;
+    const key = el.getAttribute('data-edit');
+    const isRich = document.querySelector('#m-val').tagName === 'TEXTAREA';
+    el.innerHTML = isRich ? val : val;
+    // if input (not textarea), set textContent to avoid XSS but allow text
+    if (!isRich) el.textContent = val;
+    saveEdits();
+  }
+
+  if (modalTarget.type === 'tag') {
+    modalTarget.el.textContent = val;
+    saveEdits(); // tags use data-edit on parent row, so we re-save all
+  }
+
+  if (modalTarget.type === 'cert') {
+    // handled by saveCertModal
+    saveCertModal();
+    return;
+  }
+
+  closeModal();
+}
+
+// ═══════════════════════════════════════════════════
+//  TAG MANAGEMENT (per employer)
+// ═══════════════════════════════════════════════════
+function addTag(rowId) {
+  const row = document.getElementById(rowId);
+  if (!row) return;
+  const tagName = window.prompt('Enter new skill tag:', 'New Skill');
+  if (!tagName) return;
+  const group = rowId.replace('-tags', '');
+  const tag = document.createElement('span');
+  tag.className = 'exp-tag';
+  tag.setAttribute('data-tag-group', group);
+  tag.textContent = tagName;
+  attachTagListeners(tag);
+  // insert before the add button
+  const addBtn = row.querySelector('.tag-add-btn');
+  row.insertBefore(tag, addBtn);
+  saveEdits();
+}
+
+function attachTagListeners(tag) {
+  tag.addEventListener('click', function(e) {
+    if (!editMode) return;
+    e.stopPropagation();
+    // right-click or long-click = delete; single click = rename
+    openTagModal(tag);
+  });
+  tag.addEventListener('contextmenu', function(e) {
+    if (!editMode) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (confirm('Remove tag "' + tag.textContent + '"?')) {
+      tag.remove();
+      saveEdits();
+    }
+  });
+}
+
+// Attach to all existing tags
+document.querySelectorAll('.exp-tag').forEach(attachTagListeners);
+
+// ═══════════════════════════════════════════════════
+//  ATTACH [data-edit] CLICK LISTENERS
+// ═══════════════════════════════════════════════════
+function attachEditListeners() {
+  document.querySelectorAll('[data-edit]').forEach(el => {
+    // Remove old listener by cloning
+    el.onclick = function(e) {
+      if (!editMode) return;
+      e.stopPropagation();
+      openTextModal(el);
+    };
+  });
+}
+attachEditListeners();
+
+// ═══════════════════════════════════════════════════
+//  PHOTO UPLOAD — FIXED
+// ═══════════════════════════════════════════════════
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    applyPhoto(ev.target.result);
+    save('photo', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+  // Reset so same file can be re-uploaded
+  e.target.value = '';
+}
+
+function applyPhoto(src) {
+  const box = document.getElementById('about-photo-box');
+  const placeholder = document.getElementById('photo-placeholder');
+
+  // Hide placeholder text
+  if (placeholder) placeholder.style.display = 'none';
+
+  // Remove any existing profile img
+  const existing = box.querySelector('img.profile-img');
+  if (existing) existing.remove();
+
+  // Create and insert image BEFORE the overlay so overlay stays on top
+  const img = document.createElement('img');
+  img.className = 'profile-img';
+  img.src = src;
+  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1';
+  box.insertBefore(img, box.querySelector('#photo-upload-overlay'));
+}
+
+// ═══════════════════════════════════════════════════
+//  CERTIFICATE SYSTEM
+// ═══════════════════════════════════════════════════
+let pendingCertSrc = null;
+
+// Open cert modal for a brand new card
+function openCertModal() {
+  pendingCertSrc = null;
+  modalTarget = { type: 'cert', id: null };
+  document.getElementById('modal-title').textContent = 'Add Certificate / Award';
+  document.getElementById('modal-save-btn').textContent = 'Add Certificate';
+  document.getElementById('modal-tip').textContent = 'The certificate image will be shown as the card background.';
+  document.getElementById('modal-body').innerHTML = `
+    <label class="m-label">Certificate Image</label>
+    <div class="cert-upload-zone" onclick="document.getElementById('cert-img-input').click()">
+      <span>🖼️</span>
+      <p>Click to upload certificate / award image</p>
+    </div>
+    <input type="file" id="cert-img-input" accept="image/*" style="display:none" onchange="certImgSelected(event)">
+    <img id="cert-preview" class="cert-img-preview">
+    <div class="m-row" style="margin-top:1rem">
+      <div><label class="m-label">Title</label><input class="m-input" id="cert-title-input" type="text" placeholder="e.g. QC Story Award"></div>
+      <div><label class="m-label">Issuer</label><input class="m-input" id="cert-issuer-input" type="text" placeholder="e.g. Mahindra & Mahindra"></div>
+    </div>`;
+  openOverlay();
+}
+
+function certImgSelected(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    pendingCertSrc = ev.target.result;
+    const preview = document.getElementById('cert-preview');
+    if (preview) { preview.src = pendingCertSrc; preview.style.display = 'block'; }
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveCertModal() {
+  const titleEl = document.getElementById('cert-title-input');
+  const issuerEl = document.getElementById('cert-issuer-input');
+  const title = titleEl ? titleEl.value.trim() || 'Certificate' : 'Certificate';
+  const issuer = issuerEl ? issuerEl.value.trim() || 'Issuer' : 'Issuer';
+
+  const cert = {
+    id: 'cert-' + (++certIdCounter),
+    src: pendingCertSrc || null,
+    title,
+    issuer
+  };
+
+  buildCertCard(cert);
+
+  // persist
+  const existing = load('certs') || [];
+  existing.push(cert);
+  save('certs', existing);
+
+  closeModal();
+}
+
+function buildCertCard(cert) {
+  const grid = document.getElementById('cert-grid');
+  const addBtn = grid.querySelector('.cert-add-card');
+
+  const card = document.createElement('div');
+  card.className = 'cert-card reveal';
+  card.id = cert.id;
+
+  if (cert.src) {
+    card.innerHTML = `
+      <div class="cert-img-area">
+        <img src="${cert.src}" alt="${cert.title}">
+        <div class="cert-img-overlay">
+          <div class="cert-img-title">${cert.title}</div>
+          <div class="cert-img-issuer">${cert.issuer}</div>
+        </div>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-badge">Verified</span>
+        <span style="font-size:.75rem;color:var(--grey-400)">${cert.issuer}</span>
+      </div>
+      <button class="cert-del" onclick="deleteCertCard('${cert.id}')" title="Delete certificate">✕</button>`;
+  } else {
+    // no image — show elegant no-image card
+    card.innerHTML = `
+      <div class="cert-img-area" style="background:linear-gradient(135deg,var(--accent-light),var(--grey-100));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+        <div style="font-size:2.5rem;opacity:.5">📜</div>
+        <div style="font-size:.78rem;color:var(--grey-400);font-weight:600">${cert.title}</div>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-badge">Certificate</span>
+        <span style="font-size:.75rem;color:var(--grey-400)">${cert.issuer}</span>
+      </div>
+      <button class="cert-del" onclick="deleteCertCard('${cert.id}')" title="Delete certificate">✕</button>`;
+  }
+
+  grid.insertBefore(card, addBtn);
+  setTimeout(() => card.classList.add('visible'), 80);
+}
+
+// Upload image for an existing placeholder card → converts it to a real cert card
+function uploadForPlaceholder(cardId) {
+  const input = document.getElementById('ph-file-input');
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const titleEl = card.querySelector('[data-edit]');
+      const issuerEl = card.querySelectorAll('[data-edit]')[1];
+      const title = titleEl ? titleEl.textContent : 'Certificate';
+      const issuer = issuerEl ? issuerEl.textContent : '';
+      convertPlaceholderToReal(cardId, ev.target.result, title, issuer);
+      // save placeholder image state
+      const phImages = load('ph-images') || {};
+      phImages[cardId] = { src: ev.target.result, title, issuer };
+      save('ph-images', phImages);
+    };
+    reader.readAsDataURL(file);
+    input.value = '';
+  };
+  input.click();
+}
+
+function convertPlaceholderToReal(cardId, src, title, issuer) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  // Replace the placeholder top with a real image
+  const top = card.querySelector('.cert-ph-top');
+  if (top) {
+    top.innerHTML = `
+      <img src="${src}" alt="${title}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s">
+      <div class="cert-img-overlay">
+        <div class="cert-img-title">${title}</div>
+        <div class="cert-img-issuer">${issuer}</div>
+      </div>`;
+    top.style.cssText = 'position:relative;overflow:hidden';
+  }
+}
+
+function deleteCertCard(id) {
+  if (!editMode) return;
+  if (!confirm('Remove this certificate?')) return;
+  const card = document.getElementById(id);
+  if (card) { card.style.opacity='0'; card.style.transform='scale(0.9)'; card.style.transition='all .3s'; setTimeout(()=>card.remove(),300); }
+  // Remove from storage
+  const certs = (load('certs')||[]).filter(c=>c.id!==id);
+  save('certs', certs);
+  const phImages = load('ph-images')||{};
+  delete phImages[id];
+  save('ph-images', phImages);
+}
+
+// ═══════════════════════════════════════════════════
+//  MODAL HELPERS
+// ═══════════════════════════════════════════════════
+function openOverlay() { document.getElementById('edit-overlay').classList.add('open'); }
+function closeModal() {
+  document.getElementById('edit-overlay').classList.remove('open');
+  modalTarget = null; pendingCertSrc = null;
+}
+function overlayClick(e) { if (e.target === document.getElementById('edit-overlay')) closeModal(); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter') {
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('m-input')) saveModal();
+  }
+});
+
+// ═══════════════════════════════════════════════════
+//  NAV & SCROLL
+// ═══════════════════════════════════════════════════
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 40));
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+const secs = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => { a.style.color = a.getAttribute('href')==='#'+cur ? 'var(--accent)' : ''; });
+});
+
+// ═══════════════════════════════════════════════════
+//  REVEAL ANIMATIONS
+// ═══════════════════════════════════════════════════
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),i*60); revObs.unobserve(e.target); }});
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ═══════════════════════════════════════════════════
+//  BAR ANIMATIONS
+// ═══════════════════════════════════════════════════
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.width=(e.target.dataset.w||80)+'%'; barObs.unobserve(e.target); }});
+}, { threshold: 0.4 });
+document.querySelectorAll('.hc-bar-fill,.skill-fill').forEach(b => barObs.observe(b));
+setTimeout(() => document.querySelectorAll('#hero .hc-bar-fill').forEach(b => b.style.width=(b.dataset.w||80)+'%'), 700);
+
+// ═══════════════════════════════════════════════════
+//  CONTACT FORM
+// ═══════════════════════════════════════════════════
+function handleSubmit(e) {
+  const btn = e.target;
+  btn.textContent = '✓ Sent! I\'ll be in touch soon.';
+  btn.style.background = '#1A6B4A';
+  setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3500);
+}
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+loadAll();
+attachEditListeners(); // re-attach after loadAll may have changed innerHTML
+</script>
+</body>
+</html>
